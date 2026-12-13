@@ -33,13 +33,11 @@ jobs:
           pip install -r requirements.txt pytest
 
       - name: Generate dataset and train model
-        working-directory: Experiment13
         run: |
           python generate_data.py
           python train_model.py
 
       - name: Run pytest suite
-        working-directory: Experiment13
         run: pytest test_model.py -v
 
   build-and-validate-docker:
@@ -57,7 +55,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v6
         with:
-          context: ./Experiment13
+          context: .
           push: false
           load: true
           tags: house-price-app:${{ github.sha }}
