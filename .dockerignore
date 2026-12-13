@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.git/
+.github/
+.gitignore
+.dockerignore
+deploye.bat
+test_model.py
+house_prices.csv
+house_price_model.joblib
+*.md
